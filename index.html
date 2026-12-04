@@ -7,14 +7,16 @@
   <meta name="description" content="Klinik Psikolog Cansel Çamalan – çocuk ve ergenlere yönelik oyun terapisi, psikolojik değerlendirme ve ebeveyn danışmanlığı." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,600&display=swap" /></noscript>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
 
   <!-- Navigation -->
   <header class="nav-wrap">
-    <nav class="nav glass">
+    <nav class="nav glass" aria-label="Birincil">
       <a href="#anasayfa" class="logo" aria-label="Cansel Çamalan ana sayfa">
         <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
           <ellipse cx="24" cy="18" rx="13" ry="15" fill="#F4A383"/>
@@ -28,6 +30,10 @@
         </span>
       </a>
 
+      <button type="button" class="burger" id="burger" aria-label="Menü" aria-controls="navLinks" aria-expanded="false">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+
       <ul class="nav-links" id="navLinks">
         <li><a href="#hakkimda">Hakkımda</a></li>
         <li><a href="#hizmetler">Hizmetler</a></li>
@@ -36,14 +42,10 @@
         <li><a href="#sss">SSS</a></li>
         <li><a href="#iletisim" class="btn btn-small btn-coral">Randevu Al</a></li>
       </ul>
-
-      <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <!-- Hero -->
     <section class="hero" id="anasayfa">
       <div class="sky" aria-hidden="true">
@@ -126,37 +128,47 @@
           <h2>Nasıl <em>Yardımcı</em> Olabilirim?</h2>
         </div>
 
-        <div class="tabs reveal" role="tablist">
-          <button class="tab active" role="tab" data-tab="cocuk">Çocuk <small>3–11 yaş</small></button>
-          <button class="tab" role="tab" data-tab="ergen">Ergen <small>12–18 yaş</small></button>
-          <button class="tab" role="tab" data-tab="ebeveyn">Ebeveyn</button>
-        </div>
+        <div class="tabs-wrap reveal">
+          <div class="tabs" role="tablist" aria-label="Hizmet grupları">
+            <button type="button" class="tab" role="tab" id="tab-btn-cocuk" aria-selected="true" tabindex="0" data-panel="tab-cocuk">Çocuk <span class="tab-label-meta">3–11 yaş</span></button>
+            <button type="button" class="tab" role="tab" id="tab-btn-ergen" aria-selected="false" tabindex="-1" data-panel="tab-ergen">Ergen <span class="tab-label-meta">12–18 yaş</span></button>
+            <button type="button" class="tab" role="tab" id="tab-btn-ebeveyn" aria-selected="false" tabindex="-1" data-panel="tab-ebeveyn">Ebeveyn</button>
+          </div>
 
-        <div class="tab-panel active" id="tab-cocuk">
-          <article class="card c-mint"><div class="icon">🧸</div><h3>Oyun Terapisi</h3><p>Çocuğun duygularını en doğal dili olan oyunla ifade etmesine alan açar.</p></article>
-          <article class="card c-peach"><div class="icon">🌙</div><h3>Kaygı ve Korkular</h3><p>Ayrılık kaygısı, gece korkuları ve özgül fobilerle baş etme.</p></article>
-          <article class="card c-sun"><div class="icon">🌋</div><h3>Öfke ve Davranış</h3><p>Öfke patlamaları, sınır tanımama ve dürtü kontrolü güçlükleri.</p></article>
-          <article class="card c-lilac"><div class="icon">🎯</div><h3>Dikkat ve Odaklanma</h3><p>Dikkat eksikliği ve hareketlilik belirtilerinde değerlendirme ve destek.</p></article>
-          <article class="card c-mint"><div class="icon">🏫</div><h3>Okula Uyum</h3><p>Okula başlama, arkadaşlık ilişkileri ve akademik motivasyon.</p></article>
-          <article class="card c-peach"><div class="icon">👶</div><h3>Kardeş Kıskançlığı</h3><p>Yeni kardeş, aile içi değişimler ve uyum süreçleri.</p></article>
-          <article class="card c-sun"><div class="icon">🌱</div><h3>Gelişimsel Sorunlar</h3><p>Tuvalet eğitimi, uyku düzeni ve yeme sorunları.</p></article>
-          <article class="card c-lilac"><div class="icon">🧩</div><h3>Psikolojik Değerlendirme</h3><p>Gelişim, zekâ ve projektif testlerle kapsamlı değerlendirme.</p></article>
-        </div>
+          <div class="tab-panels">
+            <div role="tabpanel" id="tab-cocuk" class="tab-panel" aria-labelledby="tab-btn-cocuk" tabindex="0">
+              <div class="tab-panel-grid">
+                <article class="card c-mint"><div class="icon" aria-hidden="true">🧸</div><h3>Oyun Terapisi</h3><p>Çocuğun duygularını en doğal dili olan oyunla ifade etmesine alan açar.</p></article>
+                <article class="card c-peach"><div class="icon" aria-hidden="true">🌙</div><h3>Kaygı ve Korkular</h3><p>Ayrılık kaygısı, gece korkuları ve özgül fobilerle baş etme.</p></article>
+                <article class="card c-sun"><div class="icon" aria-hidden="true">🌋</div><h3>Öfke ve Davranış</h3><p>Öfke patlamaları, sınır tanımama ve dürtü kontrolü güçlükleri.</p></article>
+                <article class="card c-lilac"><div class="icon" aria-hidden="true">🎯</div><h3>Dikkat ve Odaklanma</h3><p>Dikkat eksikliği ve hareketlilik belirtilerinde değerlendirme ve destek.</p></article>
+                <article class="card c-mint"><div class="icon" aria-hidden="true">🏫</div><h3>Okula Uyum</h3><p>Okula başlama, arkadaşlık ilişkileri ve akademik motivasyon.</p></article>
+                <article class="card c-peach"><div class="icon" aria-hidden="true">👶</div><h3>Kardeş Kıskançlığı</h3><p>Yeni kardeş, aile içi değişimler ve uyum süreçleri.</p></article>
+                <article class="card c-sun"><div class="icon" aria-hidden="true">🌱</div><h3>Gelişimsel Sorunlar</h3><p>Tuvalet eğitimi, uyku düzeni ve yeme sorunları.</p></article>
+                <article class="card c-lilac"><div class="icon" aria-hidden="true">🧩</div><h3>Psikolojik Değerlendirme</h3><p>Gelişim, zekâ ve projektif testlerle kapsamlı değerlendirme.</p></article>
+              </div>
+            </div>
 
-        <div class="tab-panel" id="tab-ergen">
-          <article class="card c-lilac"><div class="icon">📚</div><h3>Sınav Kaygısı</h3><p>LGS / YKS sürecinde stres yönetimi ve çalışma motivasyonu.</p></article>
-          <article class="card c-mint"><div class="icon">✨</div><h3>Özgüven</h3><p>Benlik saygısını güçlendirme ve kendini ifade etme becerileri.</p></article>
-          <article class="card c-peach"><div class="icon">🤝</div><h3>Akran İlişkileri</h3><p>Arkadaşlık, zorbalık ve sosyal kaygı üzerine çalışma.</p></article>
-          <article class="card c-sun"><div class="icon">🌊</div><h3>Duygu Düzenleme</h3><p>Yoğun duygularla baş etme, depresif ruh hali ve kaygı.</p></article>
-          <article class="card c-lilac"><div class="icon">📱</div><h3>Teknoloji Kullanımı</h3><p>Ekran süresi, dijital bağımlılık ve sağlıklı denge.</p></article>
-          <article class="card c-mint"><div class="icon">🧭</div><h3>Kimlik Gelişimi</h3><p>Ergenliğin getirdiği değişimler ve kendini tanıma süreci.</p></article>
-        </div>
+            <div role="tabpanel" id="tab-ergen" class="tab-panel" aria-labelledby="tab-btn-ergen" hidden="until-found">
+              <div class="tab-panel-grid">
+                <article class="card c-lilac"><div class="icon" aria-hidden="true">📚</div><h3>Sınav Kaygısı</h3><p>LGS / YKS sürecinde stres yönetimi ve çalışma motivasyonu.</p></article>
+                <article class="card c-mint"><div class="icon" aria-hidden="true">✨</div><h3>Özgüven</h3><p>Benlik saygısını güçlendirme ve kendini ifade etme becerileri.</p></article>
+                <article class="card c-peach"><div class="icon" aria-hidden="true">🤝</div><h3>Akran İlişkileri</h3><p>Arkadaşlık, zorbalık ve sosyal kaygı üzerine çalışma.</p></article>
+                <article class="card c-sun"><div class="icon" aria-hidden="true">🌊</div><h3>Duygu Düzenleme</h3><p>Yoğun duygularla baş etme, depresif ruh hali ve kaygı.</p></article>
+                <article class="card c-lilac"><div class="icon" aria-hidden="true">📱</div><h3>Teknoloji Kullanımı</h3><p>Ekran süresi, dijital bağımlılık ve sağlıklı denge.</p></article>
+                <article class="card c-mint"><div class="icon" aria-hidden="true">🧭</div><h3>Kimlik Gelişimi</h3><p>Ergenliğin getirdiği değişimler ve kendini tanıma süreci.</p></article>
+              </div>
+            </div>
 
-        <div class="tab-panel" id="tab-ebeveyn">
-          <article class="card c-peach"><div class="icon">💬</div><h3>Ebeveyn Danışmanlığı</h3><p>Çocuğunuzla iletişimi güçlendiren, yaşa uygun yaklaşımlar.</p></article>
-          <article class="card c-sun"><div class="icon">🧱</div><h3>Sınır Koyma</h3><p>Sevgiyle ve tutarlı biçimde kural ve sınır oluşturma.</p></article>
-          <article class="card c-lilac"><div class="icon">🏡</div><h3>Boşanma Süreci</h3><p>Ayrılık sürecinde çocuğa nasıl anlatılır, nasıl destek olunur?</p></article>
-          <article class="card c-mint"><div class="icon">🎒</div><h3>Okul Öncesi Hazırlık</h3><p>Kreş ve okula başlama dönemine aileyi ve çocuğu hazırlama.</p></article>
+            <div role="tabpanel" id="tab-ebeveyn" class="tab-panel" aria-labelledby="tab-btn-ebeveyn" hidden="until-found">
+              <div class="tab-panel-grid">
+                <article class="card c-peach"><div class="icon" aria-hidden="true">💬</div><h3>Ebeveyn Danışmanlığı</h3><p>Çocuğunuzla iletişimi güçlendiren, yaşa uygun yaklaşımlar.</p></article>
+                <article class="card c-sun"><div class="icon" aria-hidden="true">🧱</div><h3>Sınır Koyma</h3><p>Sevgiyle ve tutarlı biçimde kural ve sınır oluşturma.</p></article>
+                <article class="card c-lilac"><div class="icon" aria-hidden="true">🏡</div><h3>Boşanma Süreci</h3><p>Ayrılık sürecinde çocuğa nasıl anlatılır, nasıl destek olunur?</p></article>
+                <article class="card c-mint"><div class="icon" aria-hidden="true">🎒</div><h3>Okul Öncesi Hazırlık</h3><p>Kreş ve okula başlama dönemine aileyi ve çocuğu hazırlama.</p></article>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -258,20 +270,22 @@
           </ul>
         </div>
 
-        <form class="contact-form reveal" id="contactForm">
-          <h3>Randevu Talebi</h3>
-          <label>Adınız Soyadınız<input type="text" name="name" required /></label>
-          <label>Telefon<input type="tel" name="phone" required /></label>
-          <label>Danışan
-            <select name="type">
-              <option>Çocuk (3–11 yaş)</option>
-              <option>Ergen (12–18 yaş)</option>
-              <option>Ebeveyn Danışmanlığı</option>
-            </select>
-          </label>
-          <label>Mesajınız<textarea name="message" rows="3" placeholder="Kısaca bahsetmek isterseniz..."></textarea></label>
+        <form class="contact-form reveal" id="contactForm" aria-labelledby="contact-form-title">
+          <h3 id="contact-form-title">Randevu Talebi</h3>
+          <label for="contact-name">Adınız Soyadınız</label>
+          <input type="text" id="contact-name" name="name" autocomplete="name" required maxlength="100" />
+          <label for="contact-phone">Telefon</label>
+          <input type="tel" id="contact-phone" name="phone" autocomplete="tel" inputmode="tel" required />
+          <label for="contact-type">Danışan</label>
+          <select id="contact-type" name="type" autocomplete="off">
+            <option value="cocuk">Çocuk (3–11 yaş)</option>
+            <option value="ergen">Ergen (12–18 yaş)</option>
+            <option value="ebeveyn">Ebeveyn Danışmanlığı</option>
+          </select>
+          <label for="contact-message">Mesajınız</label>
+          <textarea id="contact-message" name="message" rows="3" placeholder="Kısaca bahsetmek isterseniz..." maxlength="1000"></textarea>
           <button type="submit" class="btn btn-coral full">WhatsApp ile Gönder</button>
-          <small class="form-note">Form, mesajınızı WhatsApp üzerinden iletir.</small>
+          <p id="contact-form-note" class="form-note">Form, mesajınızı WhatsApp üzerinden iletir.</p>
         </form>
       </div>
     </section>
