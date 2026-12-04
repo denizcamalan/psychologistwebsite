@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "905000000000";
+const WHATSAPP_NUMBER = "905421463439";
 
 const nav = document.querySelector(".nav");
 const burger = document.getElementById("burger");
@@ -165,7 +165,7 @@ document.getElementById("contactForm").addEventListener("submit", (e) => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const sectionIds = ["anasayfa", "hakkimda", "hizmetler", "oyun", "surec", "sss", "iletisim"];
+const sectionIds = ["anasayfa", "hakkimda", "hizmetler", "surec", "sss", "iletisim"];
 const navAnchors = [...navLinks.querySelectorAll('a[href^="#"]')];
 
 const setCurrentNav = () => {
